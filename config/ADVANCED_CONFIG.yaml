@@ -1,0 +1,103 @@
+# Advanced Configuration - Cisco Auditor Pro v6.0
+# ================================================
+#
+# This file shows advanced tuning options for different scenarios.
+# Copy this to config/settings.yaml and customize for your needs.
+
+# ===== TARGET CONFIGURATION =====
+target:
+  # The Cisco Captive Portal URL (typically on port 8005)
+  url: "https://captif2.univ-djelfa.dz:8005/index.php?zone=site_cisco"
+  
+  # Keywords indicating successful authentication
+  # Customize based on your target's response
+  success_keywords:
+    - "logout"           # Common indicator
+    - "welcome"          # User greeting
+    - "window.location"  # JavaScript redirect
+    - "redirect"         # HTTP redirect
+    - "dashboard"        # Access granted page
+
+# ===== PERFORMANCE TUNING =====
+performance:
+  # Maximum concurrent HTTP requests
+  # Higher = faster, but may trigger rate limiting
+  # Range: 1-50 (default: 10)
+  # Recommended: 10-20 for university portals
+  max_concurrent: 10
+  
+  # Request timeout in seconds
+  # Increase if getting timeout errors on slow networks
+  # Range: 1-60 (default: 5)
+  timeout: 5
+  
+  # Automatic retry attempts on network failure
+  # Range: 0-10 (default: 3)
+  max_retries: 3
+
+# ===== STEALTH & EVASION =====
+stealth:
+  # Enable random delays between requests
+  # Helps avoid detection by security systems
+  enable_jitter: true
+  
+  # Random delay range in seconds [min, max]
+  # Smaller = faster but more detectable
+  # Larger = slower but more stealthy
+  jitter_range: [0.5, 1.5]
+  
+  # Rotate User-Agent header for each request
+  # Makes each request appear from different browser
+  rotate_user_agent: true
+  
+  # Verify SSL certificates (usually False for self-signed certs)
+  ssl_verification: false
+
+# ===== FILE CONFIGURATION =====
+files:
+  # Path to wordlist file (one code per line)
+  wordlist: "wordlist.txt"
+  
+  # Directory where reports will be saved
+  output_dir: "reports"
+
+# ===== LOGGING CONFIGURATION =====
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  # DEBUG = very verbose, CRITICAL = only errors
+  level: "INFO"
+  
+  # Log format: json or plain text
+  format: "json"
+
+# ===== ADVANCED TUNING PRESETS =====
+# Uncomment one of these sections to override defaults
+
+# --- PRESET 1: AGGRESSIVE (Fast, May Trigger IDS) ---
+# performance:
+#   max_concurrent: 50
+#   timeout: 3
+#   max_retries: 1
+# stealth:
+#   enable_jitter: false
+#   jitter_range: [0.1, 0.3]
+
+# --- PRESET 2: STEALTH (Slow, Hard to Detect) ---
+# performance:
+#   max_concurrent: 3
+#   timeout: 10
+#   max_retries: 5
+# stealth:
+#   enable_jitter: true
+#   jitter_range: [2.0, 5.0]
+#   rotate_user_agent: true
+
+# --- PRESET 3: BALANCED (Recommended) ---
+# performance:
+#   max_concurrent: 10
+#   timeout: 5
+#   max_retries: 3
+# stealth:
+#   enable_jitter: true
+#   jitter_range: [0.5, 1.5]
+#   rotate_user_agent: true

@@ -1,0 +1,22 @@
+target:
+  url: "https://captif2.univ-djelfa.dz:8005/index.php?zone=site_cisco"
+  success_keywords: ["logout", "welcome", "window.location", "redirect"]
+
+performance:
+  max_concurrent: 10
+  timeout: 5
+  max_retries: 3
+
+stealth:
+  enable_jitter: true
+  jitter_range: [0.5, 1.5]
+  rotate_user_agent: true
+  ssl_verification: false
+
+files:
+  wordlist: "wordlist.txt"
+  output_dir: "reports"
+
+logging:
+  level: "INFO"
+  format: "json"

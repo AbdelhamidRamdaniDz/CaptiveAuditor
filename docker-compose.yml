@@ -1,0 +1,50 @@
+version: '3.9'
+
+services:
+  cisco-auditor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    image: cisco-auditor:v6.0
+    
+    container_name: cisco-auditor-pro
+    
+    volumes:
+      # Mount wordlist
+      - ./wordlist.txt:/app/wordlist.txt:ro
+      
+      # Mount configuration
+      - ./config/settings.yaml:/app/config/settings.yaml:ro
+      
+      # Mount reports output
+      - ./reports:/app/reports:rw
+    
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    
+    # Optional: resource limits
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '2'
+    #       memory: 512M
+    #     reservations:
+    #       cpus: '1'
+    #       memory: 256M
+    
+    # Run configuration
+    restart: no
+    
+    # Override entrypoint if needed
+    # command: ["--config", "config/settings.yaml"]
+    
+    # Network (if needed)
+    network_mode: host
+    # networks:
+    #   - cisco-auditor-net
+
+# networks:
+#   cisco-auditor-net:
+#     driver: bridge
